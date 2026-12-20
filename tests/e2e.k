@@ -21,5 +21,12 @@ fn main() {
     // 03: empty RSS feed with 0 items is valid
     let r0 = integration_rss::fetch_feed("<rss><channel></channel></rss>", 200, 0);
     assert(r0.ok && r0.format == 1 && r0.items == 0);
+    // diagnostic coverage
+    assert(integration_rss::rss_diagnostic(0) == "ok");
+    assert(integration_rss::rss_diagnostic(1) == "malformed_rss_or_atom_xml");
+    assert(integration_rss::rss_diagnostic(2) == "feed_rate_limited_429");
+    assert(integration_rss::rss_diagnostic(3) == "feed_http_error");
+    assert(integration_rss::rss_diagnostic(99) == "unknown_rss_error");
+    assert(integration_rss::rss_diagnostic(-1) == "unknown_rss_error");
     print("E2E OK");
 }
