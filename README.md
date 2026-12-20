@@ -1,6 +1,6 @@
 # k-integration-rss
 
-K0600 · 订阅源拉取 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0600 · 订阅源拉取 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RSS 2.0 / Atom 订阅源拉取与条件缓存解析：识别 304 Not Modified、校验 <rss>/<feed> 闭合与条目计数及 429 限流退避。
 
@@ -11,7 +11,7 @@ RSS 2.0 / Atom 订阅源拉取与条件缓存解析：识别 304 Not Modified、
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import integration_rss;`：
 
 ```sh
-k add kense-labs/k-integration-rss --version "^0.1.0"
+k add kense-labs/k-integration-rss --version "^0.1.1"
 k lock
 k audit
 ```
