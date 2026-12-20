@@ -1,0 +1,8 @@
+{
+  "scope": "RSS 2.0 / Atom 订阅源拉取与条件缓存解析：识别 304 Not Modified、校验 <rss>/<feed> 闭合与条目计数及 429 限流退避。",
+  "domain": "RSS 2.0 与 Atom 文档、空源、304 未变更、429 限流及畸形未闭合 XML 组合。",
+  "mutant": [
+    "http_status == 304",
+    "http_status == 305"
+  ]
+}
