@@ -1,4 +1,4 @@
-namespace core;
+namespace integration_rss_core;
 import std;
 
 fn find_sub(hay: const u8[:], needle: const u8[:], from: i64) -> i64 {

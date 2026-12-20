@@ -1,6 +1,6 @@
 namespace integration_rss;
 import std;
-import .internal.core;
+import .internal.integration_rss_core;
 
 // Format: 0=none(304), 1=RSS2, 2=Atom
 struct FeedResult {
@@ -31,12 +31,12 @@ fn fetch_feed(xml: const u8[:], http_status: i64, retry_after: i64) -> FeedResul
     if http_status != 200 {
         return FeedResult { ok: false, rc: 3, .. };
     }
-    if core::find_sub(xml, "<rss", 0) >= 0 && core::find_sub(xml, "</rss>", 0) >= 0 {
-        let n = core::count_sub(xml, "<item>");
+    if integration_rss_core::find_sub(xml, "<rss", 0) >= 0 && integration_rss_core::find_sub(xml, "</rss>", 0) >= 0 {
+        let n = integration_rss_core::count_sub(xml, "<item>");
         return FeedResult { ok: true, rc: 0, format: 1, items: n, not_modified: false, retry_after_sec: 0 };
     }
-    if core::find_sub(xml, "<feed", 0) >= 0 && core::find_sub(xml, "</feed>", 0) >= 0 {
-        let n = core::count_sub(xml, "<entry>");
+    if integration_rss_core::find_sub(xml, "<feed", 0) >= 0 && integration_rss_core::find_sub(xml, "</feed>", 0) >= 0 {
+        let n = integration_rss_core::count_sub(xml, "<entry>");
         return FeedResult { ok: true, rc: 0, format: 2, items: n, not_modified: false, retry_after_sec: 0 };
     }
     return FeedResult { ok: false, rc: 1, .. };
