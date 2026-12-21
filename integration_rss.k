@@ -12,7 +12,7 @@ struct FeedResult {
     retry_after_sec: i64  = 0,
 }
 
-fn rss_diagnostic(rc: i64) -> const u8[:] {
+inline fn rss_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "malformed_rss_or_atom_xml"; }
     if rc == 2 { return "feed_rate_limited_429"; }
@@ -20,7 +20,7 @@ fn rss_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_rss_error";
 }
 
-fn fetch_feed(xml: const u8[:], http_status: i64, retry_after: i64) -> FeedResult {
+inline fn fetch_feed(xml: const u8[:], http_status: i64, retry_after: i64) -> FeedResult {
     if http_status == 429 {
         let w = if retry_after > 0 { retry_after } else { 1 };
         return FeedResult { ok: false, rc: 2, retry_after_sec: w, .. };
